@@ -1,5 +1,5 @@
 import React from 'react';
-import { Activity, ActivityCategory } from '../app/types/itinerary';
+import { Activity, ActivityCategory } from '../..//app/types/itinerary';
 
 const getCategoryStyles = (category: ActivityCategory) => {
   const styles: Record<ActivityCategory, string> = {
@@ -17,7 +17,7 @@ const getCategoryStyles = (category: ActivityCategory) => {
 const ActivityCard: React.FC<{ activity: Activity }> = ({ activity }) => {
   return (
     <div className="group relative bg-white p-6 rounded-3xl shadow-sm border border-slate-100 hover:shadow-xl hover:border-blue-100 transition-all duration-300">
-      <div className="absolute -left-[51px] top-8 w-5 h-5 bg-white border-4 border-blue-600 rounded-full group-hover:scale-125 transition-transform" />
+      <div className="absolute-left-[51px] top-8 w-5 h-5 bg-white border-4 border-blue-600 rounded-full group-hover:scale-125 transition-transform" />
       
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
         <div className="flex-1">
@@ -45,7 +45,7 @@ const ActivityCard: React.FC<{ activity: Activity }> = ({ activity }) => {
           )}
         </div>
 
-        {activity.estimatedCost && (
+        {activity.estimatedCost !== undefined && (
           <div className="text-right">
             <p className="text-[10px] font-bold text-slate-400 uppercase">Estimated</p>
             <p className="text-lg font-black text-slate-900">€{activity.estimatedCost}</p>
